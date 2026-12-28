@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en" class="fx-load">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>vazhipadulist</title>
+  <style>
+    :root {
+      --bg: #f7f2e8;
+      --bg-2: #efe6d3;
+      --card: #ffffff;
+      --ink: #2a1f1a;
+      --muted: #7a6a5c;
+      --maroon: #5a1f26;
+      --maroon-2: #7b2d35;
+      --gold: #b8892e;
+      --gold-2: #d9b45f;
+      --line: #eadfc9;
+      --row-alt: #fbf7ee;
+      --row-hover: #f6ecd3;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: clamp(16px, 4vw, 48px) clamp(10px, 3vw, 24px) 56px;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--ink);
+      line-height: 1.5;
+      background:
+        radial-gradient(900px 400px at 50% -120px, rgba(217,180,95,.28), transparent 70%),
+        linear-gradient(180deg, var(--bg), var(--bg-2));
+      background-attachment: fixed;
+    }
+    .page { max-width: 920px; margin: 0 auto; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: clamp(8px, 2vw, 18px);
+      margin-bottom: 32px;
+      box-shadow: 0 1px 0 rgba(255,255,255,.8) inset, 0 18px 46px rgba(70, 45, 20, .10);
+    }
+    .section-title {
+      margin: 6px 0 14px;
+      text-align: center;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(22px, 4vw, 28px);
+      font-weight: 600;
+      letter-spacing: .02em;
+      color: var(--maroon);
+    }
+    .section-title::after {
+      content: "";
+      display: block;
+      width: 56px;
+      height: 3px;
+      margin: 10px auto 0;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-2));
+    }
+
+    .table-wrap { overflow-x: auto; border-radius: 16px; }
+    table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 15px; }
+    thead th {
+      padding: 15px 16px;
+      background: linear-gradient(135deg, var(--maroon), var(--maroon-2));
+      color: #f3dfaa;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      text-align: left;
+      white-space: nowrap;
+    }
+    thead th:first-child { border-top-left-radius: 14px; }
+    thead th:last-child { border-top-right-radius: 14px; }
+    tbody td {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: middle;
+    }
+    tbody tr:nth-child(even) td { background: var(--row-alt); }
+    tbody tr { transition: background .15s ease; }
+    tbody tr:hover td { background: var(--row-hover); }
+    tbody tr:last-child td { border-bottom: 0; }
+
+    .col-no { width: 64px; text-align: center; color: var(--muted); font-variant-numeric: tabular-nums; }
+    thead .col-no { color: #f3dfaa; }
+    .col-name { font-weight: 600; overflow-wrap: anywhere; }
+    .col-rate { width: 90px; text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; color: var(--maroon); }
+    .col-book { width: 150px; text-align: center; }
+    thead .col-rate { text-align: right; color: #f3dfaa; }
+    thead .col-book { text-align: center; }
+
+    .book-btn {
+      display: inline-block;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--gold-2), var(--gold));
+      color: #3a2608;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(184,137,46,.30);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .book-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(184,137,46,.40); }
+    .book-btn:focus-visible, .home-btn:focus-visible, .contact a:focus-visible { outline: 3px solid rgba(184,137,46,.55); outline-offset: 3px; }
+
+    .contact { text-align: center; margin-top: 8px; }
+    .contact p {
+      display: inline-block;
+      margin: 0 0 26px;
+      padding: 16px 24px;
+      background: rgba(255,255,255,.7);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      font-weight: 600;
+      color: var(--maroon);
+    }
+    .contact p a { color: inherit; text-decoration: none; border-bottom: 1px dotted var(--gold); }
+
+    .home-btn {
+      display: inline-block;
+      padding: 12px 28px;
+      background: linear-gradient(135deg, #2a1f1a, #5a4a40);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 30px;
+      font-size: 16px;
+      font-weight: 700;
+      box-shadow: 0 5px 15px rgba(0,0,0,.25);
+      transition: transform .3s ease, box-shadow .3s ease;
+    }
+    .home-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,.35); }
+
+    @media (max-width: 560px) {
+      table { font-size: 14px; }
+      thead th { padding: 12px 8px; font-size: 11px; letter-spacing: .06em; }
+      tbody td { padding: 11px 8px; }
+      .col-no { width: 38px; }
+      .col-rate { width: 54px; }
+      .col-book { width: 104px; }
+      .book-btn { padding: 7px 12px; font-size: 12.5px; }
+      .card { border-radius: 18px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
+  </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manjari&family=Mukta:wght@400;600&display=swap">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="fx.css"></head>
+<body>
+  <main class="page">
+
+    <section class="card">
+      <div class="table-wrap">
+        <table aria-label="Vazhipadu list">
+          <thead>
+            <tr>
+              <th scope="col" class="col-no">no.</th>
+              <th scope="col" class="col-name">vazhipadu</th>
+              <th scope="col" class="col-rate">rate</th>
+              <th scope="col" class="col-book">book now</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-no">1</td>
+              <td class="col-name">Palpayasam (Bhrahmarakshasu)</td>
+              <td class="col-rate">100</td>
+              <td class="col-book"><a href="booking.html?item=palpayasam (bhramarakshasu)&amp;rate=100" class="book-btn">Book now</a></td>
+            </tr>
+            <tr>
+              <td class="col-no">2</td>
+              <td class="col-name">Palpayasam (puliyamballirakshasu)</td>
+              <td class="col-rate">100</td>
+              <td class="col-book"><a href="booking.html?item=palpayasam (puliyambalirakshasu)&amp;rate=100" class="book-btn">Book now</a></td>
+            </tr>
+           
+             
+				</tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="contact">
+      <p>Fore more information about vazhipadu, please contact us. PH= <a href="tel:9496996263">9496996263</a><br>PH=<a href="tel:9747576164">9747576164</a></p>
+      <br>
+      <a href="web_modern_pattern.html" class="home-btn">Go to home page</a>
+    </footer>
+
+  </main>
+
+  <script>
+    /* Backup: remember which vazhipadu was clicked, so the booking page can show it. */
+    document.querySelectorAll('.book-btn').forEach(function (link) {
+      link.addEventListener('click', function () {
+        try {
+          var item = new URL(link.href).searchParams.get('item');
+          if (item) localStorage.setItem('vazhipadu', item);
+        } catch (e) {}
+      });
+    });
+  </script>
+<script src="fx.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,18 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Booking inbox (trial)</title>
+<style>body{font:15px system-ui;margin:20px;background:#fbf8f0}input,button{font:inherit;padding:8px}table{border-collapse:collapse;width:100%;margin-top:14px;background:#fff}td,th{border:1px solid #e6d9b5;padding:6px;text-align:left}div{overflow:auto}</style>
+<h2>Booking inbox (trial)</h2><input id="k" type="password" placeholder="Secret key"> <button id="go">Start</button> <p id="st"></p><div><table id="t"></table></div>
+<script>
+const URL_ = "https://script.google.com/macros/s/AKfycbwPnEvT62d2kguJ_dx--a5FLJSgwaKijPiSn8kXL3Xbh2nZ0VsSeAekl0T1zabnolkKzw/exec";
+let timer;
+function row(cells, tag) { const tr = document.createElement("tr"); cells.forEach(c => tr.appendChild(document.createElement(tag)).textContent = c); return tr; }
+async function load() {
+  try {
+    const d = await (await fetch(URL_ + "?after=0&key=" + encodeURIComponent(k.value))).json();
+    if (!d.ok) throw new Error(d.error);
+    const cols = ["received","vazhipadu","name","star","date","phone","amount","total","payment"];
+    t.replaceChildren(row(cols, "th"), ...d.bookings.reverse().map(b => row(cols.map(c => b[c]), "td")));
+    st.textContent = d.last + " booking rows. Checked " + new Date().toLocaleTimeString();
+  } catch (e) { st.textContent = "Could not load: " + e.message; }
+}
+go.onclick = () => { clearInterval(timer); load(); timer = setInterval(load, 10000); };
+</script>

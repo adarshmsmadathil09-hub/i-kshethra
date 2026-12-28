@@ -1,0 +1,20 @@
+TRIAL SETUP (do this once)
+1. Open the Google Sheet that receives your bookings > Extensions > Apps Script.
+2. Copy your old code somewhere safe, then replace it with apps-script.gs.
+3. Change CHANGE-ME to your own long secret. Save.
+4. Deploy > Manage deployments > Edit (pencil) > Version: New version.
+   Execute as: Me. Who has access: Anyone. Deploy. The web address stays the same.
+   (If you get a new address, put it in upload/booking.html as sheetURL and in booking-inbox.html.)
+5. Upload everything inside "upload" to your host.
+6. Open booking-inbox.html on the temple computer, enter the secret, press Start.
+7. Make a test booking on the live site. It should appear within about 10 seconds.
+Keep this folder and the secret private. Do not upload it.
+
+CONNECTING THE DESKTOP SOFTWARE (for your developer)
+The software must request  <web address>?key=SECRET&after=N  every few seconds,
+save each item in "bookings" to its own database (skip an "id" it already has),
+then store "last" and send it as N next time. Do not delete rows from the sheet.
+Fields: received (UTC), id, temple, vazhipadu, name, star, date (YYYY-MM-DD),
+phone, amount (per person), total (whole booking), payment (the customer's choice;
+it does NOT confirm money was received). Check amounts against the temple price list,
+because a visitor can alter the price in the page address.

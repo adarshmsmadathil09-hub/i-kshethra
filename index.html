@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home | I Kshethra</title>
+<meta name="description" content="Find your temple and book vazhipadu offerings online with I Kshethra, a temple booking platform and temple management software.">
+<meta property="og:type" content="website"><meta property="og:title" content="Home | I Kshethra"><meta property="og:description" content="Find your temple and book vazhipadu offerings online with I Kshethra, a temple booking platform and temple management software.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "I Kshethra", "slogan": "Your Temple Booking Partner", "telephone": "+919495717471", "email": "ikshethraclouddimensiontecknol@gmail.com"}</script><link rel="icon" href="emblem.webp">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manjari:wght@400;700&family=Mukta:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css"><script>document.documentElement.className='js'+(matchMedia('(prefers-reduced-motion: reduce)').matches?'':' gliding');setTimeout(function(){document.documentElement.classList.remove('gliding')},5000)</script><style>.hero .wrap{display:grid;grid-template-columns:1.7fr 1fr;gap:48px;align-items:center}.hero img{width:min(100%,250px);justify-self:center;animation:rise 1s 1.9s ease both}
+.hero h1 span{display:block;animation:wipe 1s 1.9s ease both}.hero h1 span+span{animation-delay:2.3s}.hero .after{animation:rise .8s 2.6s ease both}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr;gap:24px}.hero img{order:-1;width:150px}}</style><link rel="stylesheet" href="fx.css"></head><body>
+<header><div class="wrap"><a id="logo" href="index.html"><img src="logo.png" alt="" width="46" height="46">I Kshethra</a><nav aria-label="Main"><a href="index.html" aria-current="page">Home</a><a href="services.html">Services</a><a href="contact.html">Contact</a><a href="temple.html">Temple</a><a href="about.html">About</a></nav></div></header>
+<main><div class="top hero"><div class="wrap"><div><h1><span>Bring Faith and Modernity,</span> <span>Powered by I Kshethra.</span></h1><div class="after"><p>Find your temple and book vazhipadu offerings conveniently from anywhere.</p><a class="btn" href="temple.html">Find your temple</a><a class="btn line" href="services.html">See our services</a></div></div><img src="emblem.webp" alt="I Kshethra emblem"></div></div><div class="finder-wrap"><div class="wrap"><div class="finder"><svg class="mark" aria-hidden="true" viewBox="0 0 200 200" fill="none" stroke="#d4a84b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="100" cy="100" r="94"/>
+<path d="M42 156H158M52 156V138H148V156M60 138V122H140V138M68 122V106H132V122M76 106V90H124V106M84 90V76H116V90M90 76Q100 54 110 76M100 65V34"/>
+<path d="M91 156V144Q100 132 109 144V156"/>
+<path stroke="#e8812c" d="M100 34L122 40L100 47"/>
+</svg><h2>Find your temple</h2><p>Type a temple name or place to book vazhipadu.</p><div class="search">
+      <label for="q">Search for your temple</label>
+      <input id="q" role="combobox" aria-expanded="false" aria-controls="list" aria-autocomplete="list" autocomplete="off" placeholder="Temple name or place">
+      <ul id="list" role="listbox" hidden></ul>
+    </div></div></div></div><section class=""><div class="wrap"><h2>What we do</h2><p>I Kshethra is an online vazhipadu booking platform and temple management software.</p><br><div class="grid"><div class="item"><h3>Find your temple</h3><p>Search by name or place and select it from the list.</p></div><div class="item"><h3>Choose the deity</h3><p>See the vazhipadu list and pick your offering.</p></div><div class="item"><h3>Book your offering</h3><p>Complete your booking on the temple’s own page.</p></div></div></div></section><section class="tint"><div class="wrap"><h2>Who we serve</h2><div class="grid"><div class="item"><h3>Devotees</h3><p>Book offerings from anywhere and stay connected to your temple, even when you live far away.</p></div><div class="item"><h3>Temples</h3><p>Receive online bookings in your I Kshethra management software and perform them accordingly.</p></div></div></div></section><section class=""><div class="wrap"><h2>How to contact us</h2><p>Call <a href="tel:+919495717471">+91 9495717471</a> or email <a href="mailto:ikshethraclouddimensiontecknol@gmail.com" style="overflow-wrap:anywhere">ikshethraclouddimensiontecknol@gmail.com</a>.</p><a class="btn" href="contact.html">All contact options</a></div></section></main>
+<script>
+// Change url if the temple website is hosted somewhere else.
+const temples=[{name:"Sree Bhadrakali Temple",place:"Nedumkunnam",url:"web_modern_pattern.html",keys:"bhadrakali devi ഭദ്രകാളി ക്ഷേത്രം നെടുംകുന്നം"}];
+const q=document.getElementById("q"),list=document.getElementById("list");
+let found=[];
+function show(){
+  const words=q.value.toLowerCase().trim().split(/\s+/);
+  found=temples.filter(t=>words.every(w=>(t.name+" "+t.place+" "+t.keys).toLowerCase().includes(w)));
+  list.innerHTML=found.length
+    ?found.map((t,i)=>`<li role="presentation"><a role="option" id="o${i}" href="${t.url}">${t.name}<small>${t.place}</small></a></li>`).join("")
+    :'<li class="none">No temple found. Check the spelling or try the place name.</li>';
+  active=-1;q.removeAttribute("aria-activedescendant");
+  open(true);
+}
+let active=-1;
+function open(v){list.hidden=!v;q.setAttribute("aria-expanded",v)}
+q.addEventListener("input",show);
+q.addEventListener("focus",show);
+q.addEventListener("keydown",e=>{
+  if(e.key==="Escape")return open(false);
+  if((e.key==="ArrowDown"||e.key==="ArrowUp")&&found.length){
+    e.preventDefault();open(true);
+    active=(active+(e.key==="ArrowDown"?1:-1)+found.length)%found.length;
+    list.querySelectorAll("a").forEach((a,i)=>a.classList.toggle("on",i===active));
+    q.setAttribute("aria-activedescendant","o"+active);
+  }
+  if(e.key==="Enter"&&!list.hidden&&found.length)location.href=found[Math.max(active,0)].url;
+});
+document.addEventListener("click",e=>{if(!e.target.closest(".search,.cta"))open(false)});
+</script>
+<footer><div class="wrap"><span>I Kshethra · Your Temple Booking Partner</span><span><a href="tel:+919495717471">+91 9495717471</a> &nbsp; <a href="contact.html">Contact us</a></span></div></footer>
+<script>if("serviceWorker" in navigator && location.protocol!=="file:") navigator.serviceWorker.register("sw.js");</script>
+<script src="site.js"></script>
+<script src="fx.js"></script>
+</body></html>

@@ -1,0 +1,4 @@
+:root{--bg:#fbf8f0;--bg-2:#f4ecda;--maroon:#6e1220;--maroon-2:#24070c;--gold:#b88a2e;--gold-2:#d4a84b}
+body{font-family:Mukta,Manjari,system-ui,sans-serif;background:#fbf8f0}
+h1,h2,.section-title{font-family:Marcellus,Manjari,Georgia,serif;color:#6e1220}
+.submit-btn{background:#6e1220}.gold-line{background:#d4a84b}

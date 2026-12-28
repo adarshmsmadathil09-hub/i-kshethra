@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About | I Kshethra</title>
+<meta name="description" content="How I Kshethra temple vazhipadu booking works, booking terms and conditions, and a look at our temple management software.">
+<meta property="og:type" content="website"><meta property="og:title" content="About | I Kshethra"><meta property="og:description" content="How I Kshethra temple vazhipadu booking works, booking terms and conditions, and a look at our temple management software."><link rel="icon" href="emblem.webp">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manjari:wght@400;700&family=Mukta:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css"><script>document.documentElement.className='js'+(matchMedia('(prefers-reduced-motion: reduce)').matches?'':' gliding');setTimeout(function(){document.documentElement.classList.remove('gliding')},5000)</script><style>#gallery{overflow:hidden}#track{display:flex;width:max-content;animation:slide 40s linear infinite}#track:hover,#track:focus-within{animation-play-state:paused}@keyframes slide{to{transform:translateX(-50%)}}
+#track button{width:min(80vw,640px);margin-right:16px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:6px;cursor:zoom-in}#track img{display:block;width:100%;border-radius:8px}
+@media(prefers-reduced-motion:reduce){#gallery{overflow-x:auto}}dialog{margin:auto;border:0;max-width:96vw;max-height:92vh}dialog::backdrop{background:#000c}dialog img{display:block;max-width:100%}dialog button{width:100%;padding:10px;font:inherit}</style><link rel="stylesheet" href="fx.css"></head><body>
+<header><div class="wrap"><a id="logo" href="index.html"><img src="logo.png" alt="" width="46" height="46">I Kshethra</a><nav aria-label="Main"><a href="index.html">Home</a><a href="services.html">Services</a><a href="contact.html">Contact</a><a href="temple.html">Temple</a><a href="about.html" aria-current="page">About</a></nav></div></header>
+<main><div class="top"><div class="wrap"><h1>About I Kshethra</h1><p>Your Temple Booking Partner</p></div></div><section class=""><div class="wrap"><div class="read">
+<p>I Kshethra is an online temple vazhipadu booking platform that makes booking offerings simple and convenient.</p>
+<p>Through this website, you can select your preferred temple and book the vazhipadus you need. You can browse the list of temples associated with I Kshethra and select the temple of your choice to make bookings with complete confidence and trust.</p>
+<p>All the necessary information about each temple is provided on its respective website page. This includes special temple days, upcoming festival dates, important events and other relevant details. You can review this information before making your bookings.</p>
+<p>The deities and individual offerings available at each temple are clearly listed separately. You can select and book the offerings you require.</p>
+<p>Our platform is designed to make the booking process simple and convenient for everyone. The available vazhipadu timings and booking schedules are also mentioned on the respective temple pages. Please check these details before booking.</p>
+
+<h2>How Your Booking Works</h2>
+<p>Every vazhipadu you book through I Kshethra is automatically uploaded to the respective temple’s I Kshethra management software.</p>
+<p>Through this system, the temple receives your booking details and can manage and perform the booked offerings accordingly.</p>
+
+<h2>Booking Terms &amp; Conditions</h2>
+<ol>
+<li><h3>Booking Timings</h3>Each temple has its own booking timings and specific timings for performing certain vazhipadus. These details are mentioned on the respective temple pages. Please make sure you complete your bookings within the specified timings.</li>
+<li><h3>Special Days and Timings</h3>Some vazhipadus are performed only on particular days or during specific time periods. Therefore, carefully read the information and conditions provided on your selected temple’s page before making a booking.</li>
+<li><h3>Limited Availability</h3>Certain vazhipadus have limited daily availability. For example, some offerings may be performed only once per day. Please check the availability and relevant restrictions before booking.</li>
+</ol>
+
+<h2>Important Notice</h2>
+<div class="box"><p>I Kshethra is an online booking platform. Although we aim to provide a reliable and convenient service, occasional technical errors or unexpected issues may occur.</p>
+<p>If you notice any errors, face difficulties while booking, or require assistance, please <a href="contact.html">contact us</a>.</p></div>
+
+</div></div></section><section class="tint"><div class="wrap"><h2>Our Software</h2><p>Select a screen to enlarge it.</p><br><div id="gallery"></div></div></section></main>
+<footer><div class="wrap"><span>I Kshethra · Your Temple Booking Partner</span><span><a href="tel:+919495717471">+91 9495717471</a> &nbsp; <a href="contact.html">Contact us</a></span></div></footer>
+<dialog><button>Close</button><img alt=""></dialog><script>
+const SHOTS=["1-login.jpg","2-menu.jpg","3-booking.jpg","4-print.jpg"];
+const $=s=>document.querySelector(s);
+function add(p,t){return p.appendChild(document.createElement(t))}
+const g = $("#gallery"), d = $("dialog");
+const track = add(g, "div");
+track.id = "track";
+[...SHOTS, ...SHOTS].forEach((src, i) => {
+  const b = add(track, "button");
+  const img = add(b, "img");
+  img.src = src;
+  img.alt = "I Kshethra software screen " + (i % SHOTS.length + 1);
+  if (i >= SHOTS.length) b.tabIndex = -1;
+  b.onclick = () => { d.querySelector("img").src = src; d.showModal(); };
+});
+d.querySelector("button").onclick = () => d.close();
+
+</script><script>if("serviceWorker" in navigator && location.protocol!=="file:") navigator.serviceWorker.register("sw.js");</script>
+<script src="site.js"></script>
+<script src="fx.js"></script>
+</body></html>

@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /booking
+Disallow: /web_modern_pattern-1.html

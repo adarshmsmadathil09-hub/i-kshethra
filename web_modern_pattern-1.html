@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+		<meta name="theme-color" content="#7a1f1a">
+		<title>web
+		</title>
+
+<style>
+:root{
+    --saffron:#f99944;
+    --saffron-deep:#e87932;
+    --maroon:#5c1612;
+    --maroon-2:#7a1f1a;
+    --gold:#e6b85c;
+    --gold-soft:#f6e3b4;
+    --ink:#2f2722;
+    --paper:#faf6f0;
+    --radius:20px;
+    --shadow-1:0 2px 6px rgba(60,30,10,.08),0 12px 32px rgba(60,30,10,.12);
+    --shadow-2:0 10px 30px rgba(0,0,0,.28),0 30px 60px rgba(0,0,0,.22);
+    --font:"Segoe UI","Noto Sans Malayalam","Manjari",system-ui,-apple-system,Roboto,Arial,Helvetica,sans-serif;
+    --font-display:Georgia,"Noto Serif Malayalam","Times New Roman",serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+    margin:0;
+    font-family:var(--font);
+    background:var(--paper);
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:env(safe-area-inset-bottom);
+}
+header, section{border-radius:0}
+
+/* ---------- HERO ---------- */
+.hero{
+    position:relative;
+    isolation:isolate;
+    min-height:clamp(150px,26vh,230px);
+    padding:28px 16px;
+    background:
+        radial-gradient(60% 120% at 80% 0%,rgba(255,220,150,.45),transparent 60%),
+        radial-gradient(50% 100% at 10% 100%,rgba(92,22,18,.45),transparent 70%),
+        linear-gradient(135deg,#f99944,#e87932 55%,#c9561d);
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    box-shadow:0 6px 24px rgba(92,22,18,.25);
+    border-bottom:3px solid var(--gold);
+}
+.hero::after{
+    content:"";position:absolute;inset:0;z-index:-1;opacity:.12;
+    background:repeating-linear-gradient(45deg,#fff 0 1px,transparent 1px 14px);
+}
+.hero h2{
+    margin:0;line-height:1.4;
+    font-family:var(--font-display);
+    font-size:clamp(1.35rem,4.2vw,2.4rem);
+    letter-spacing:.01em;
+    text-shadow:0 2px 12px rgba(60,20,0,.35);
+    text-wrap:balance;
+}
+.hero h2 span{
+    display:inline-block;margin-top:6px;
+    font-size:.78em;font-weight:500;color:var(--gold-soft);
+}
+
+/* ---------- INFO ---------- */
+.info{
+    min-height:350px;
+    padding:clamp(24px,5vw,56px) clamp(14px,4vw,28px);
+    background-color:#f7f7f7;
+    background-image:url("4075.png");
+    background-repeat:repeat;
+    background-size:280px auto;
+}
+.info-content{
+    max-width:1000px;
+    margin:auto;
+    display:flex;
+    gap:clamp(20px,4vw,40px);
+    align-items:center;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+.info-logo{
+    width:200px;
+    height:250px;
+    object-fit:cover;
+    border-radius:var(--radius);
+    border:4px solid #fff;
+    outline:2px solid var(--gold);
+    box-shadow:var(--shadow-1);
+}
+.info-text{
+    flex:1;
+    min-width:min(280px,100%);
+    line-height:1.75;
+    padding:clamp(18px,3vw,30px) clamp(18px,3vw,32px);
+    background:rgba(255,255,255,.72);
+    -webkit-backdrop-filter:blur(14px) saturate(1.2);
+    backdrop-filter:blur(14px) saturate(1.2);
+    border:1px solid rgba(255,255,255,.8);
+    border-top:4px solid var(--saffron);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow-1);
+}
+.info-text p{margin:.35em 0}
+.info-text ul{padding-left:0;list-style:none;margin:14px 0 0}
+.info-text li{
+    position:relative;padding:9px 0 9px 26px;
+    border-top:1px dashed rgba(122,31,26,.22);
+}
+.info-text li::before{
+    content:"";position:absolute;left:4px;top:1.05em;width:9px;height:9px;
+    background:var(--saffron-deep);transform:rotate(45deg);border-radius:2px;
+}
+
+/* ---------- NOTICE BOARD (new) ---------- */
+.notice-section{
+    padding:clamp(28px,5vw,56px) clamp(12px,4vw,24px);
+    background:
+        radial-gradient(70% 90% at 50% 0%,rgba(230,184,92,.18),transparent 70%),
+        linear-gradient(180deg,#3a0f0c,#521510);
+}
+.notice-section[hidden]{display:none}
+.board-frame{
+    max-width:1050px;margin:auto;
+    padding:clamp(10px,2vw,16px);
+    border-radius:26px;
+    background:linear-gradient(145deg,#b8863b,#7a4f1c 40%,#d9a955 60%,#6b4318);
+    box-shadow:var(--shadow-2),inset 0 1px 0 rgba(255,255,255,.35);
+}
+.board{
+    position:relative;
+    padding:clamp(20px,4vw,40px) clamp(14px,3vw,34px) clamp(22px,4vw,38px);
+    border-radius:16px;
+    color:#f4efe4;
+    background:
+        radial-gradient(120% 80% at 30% 0%,rgba(255,255,255,.07),transparent 60%),
+        repeating-linear-gradient(0deg,rgba(255,255,255,.015) 0 2px,transparent 2px 5px),
+        linear-gradient(160deg,#1f2d27,#16211c);
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),inset 0 10px 40px rgba(0,0,0,.55);
+}
+.board-head{text-align:center;margin-bottom:clamp(18px,3vw,30px)}
+.board-head h3{
+    margin:0;
+    font-family:var(--font-display);
+    font-size:clamp(1.3rem,3.6vw,2rem);
+    letter-spacing:.06em;
+    color:var(--gold-soft);
+    text-shadow:0 0 18px rgba(230,184,92,.35);
+}
+.board-head p{margin:6px 0 0;font-size:.92rem;color:rgba(244,239,228,.72)}
+.board-head .rule{
+    display:block;width:min(180px,50%);height:2px;margin:12px auto 0;
+    background:linear-gradient(90deg,transparent,var(--gold),transparent);
+}
+.notices{
+    list-style:none;margin:0;padding:0;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));
+    gap:clamp(14px,2.4vw,22px);
+}
+.notice{
+    position:relative;
+    background:linear-gradient(170deg,#fffdf7,#f3e9d2);
+    color:var(--ink);
+    border-radius:12px;
+    box-shadow:0 10px 22px rgba(0,0,0,.4),0 2px 4px rgba(0,0,0,.3);
+    transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s;
+    animation:pin-in .55s cubic-bezier(.2,.8,.2,1) backwards;
+    animation-delay:calc(var(--i,0)*70ms);
+}
+.notice:nth-child(odd){transform:rotate(-.7deg)}
+.notice:nth-child(even){transform:rotate(.6deg)}
+.notice:hover,.notice:focus-within{transform:rotate(0) translateY(-6px);box-shadow:0 18px 34px rgba(0,0,0,.5)}
+.notice::before{ /* pin */
+    content:"";position:absolute;top:-8px;left:50%;width:16px;height:16px;margin-left:-8px;
+    border-radius:50%;
+    background:radial-gradient(circle at 35% 30%,#ff9d8f,#c0392b 55%,#7d1d14);
+    box-shadow:0 3px 5px rgba(0,0,0,.45);
+}
+.notice a{
+    display:flex;flex-direction:column;gap:6px;height:100%;
+    padding:24px 18px 18px;
+    color:inherit;text-decoration:none;border-radius:12px;
+}
+.notice a:focus-visible{outline:3px solid var(--saffron);outline-offset:3px}
+.notice .tag{
+    align-self:flex-start;
+    font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+    padding:3px 9px;border-radius:99px;
+    background:var(--maroon-2);color:var(--gold-soft);
+}
+.notice h4{margin:4px 0 0;font-family:var(--font-display);font-size:1.15rem;line-height:1.3;color:var(--maroon)}
+.notice .desc{margin:0;font-size:.9rem;line-height:1.5;color:#5a4d44;flex:1}
+.notice .price{font-weight:700;color:var(--saffron-deep)}
+.notice .cta{
+    margin-top:8px;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    padding:10px 14px;border-radius:10px;font-weight:600;font-size:.92rem;
+    color:#fff;background:linear-gradient(135deg,var(--saffron),var(--saffron-deep));
+    box-shadow:0 4px 12px rgba(232,121,50,.4);
+    transition:filter .2s,gap .2s;
+}
+.notice a:hover .cta{filter:brightness(1.07);gap:10px}
+@keyframes pin-in{from{opacity:0;translate:0 18px;scale:.97}}
+
+/* ---------- SLIDESHOW ---------- */
+.slideshow-section{
+    min-height:500px;
+    padding:clamp(28px,5vw,56px) 15px;
+    background:
+        radial-gradient(70% 70% at 50% 40%,rgba(255,255,255,.12),transparent 70%),
+        linear-gradient(180deg,#7b6c5e,#625447);
+    text-align:center;
+    display:flex;align-items:flex-start;justify-content:center;
+}
+.slideshow{
+    width:min(400px,90vw);
+    height:250px;
+    object-fit:cover;
+    border-radius:var(--radius);
+    border:6px solid rgba(255,255,255,.92);
+    box-shadow:0 14px 40px rgba(0,0,0,.4);
+    transition:opacity .4s ease;
+}
+@media (min-width:700px){
+    .slideshow{width:min(640px,90vw);height:clamp(300px,42vw,420px)}
+    .slideshow-section{min-height:560px}
+}
+
+/* ---------- VAZHIPADU CARDS ---------- */
+.cards-section{
+    min-height:500px;
+    padding:clamp(28px,5vw,56px) 20px;
+    background:
+        radial-gradient(60% 40% at 50% 0%,rgba(230,184,92,.18),transparent 70%),
+        linear-gradient(180deg,#846f6f,#6d5757);
+    color:#fff;
+}
+.cards-section h3{
+    text-align:center;margin:0 0 clamp(20px,4vw,36px);
+    font-family:var(--font-display);font-size:clamp(1.1rem,3vw,1.5rem);
+    text-wrap:balance;
+}
+.cards{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:22px;
+    max-width:1100px;
+    margin:auto;
+}
+.card{
+    width:150px;
+    text-align:center;
+    background:rgba(255,255,255,.12);
+    -webkit-backdrop-filter:blur(10px);
+    backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,.22);
+    padding:12px;
+    border-radius:var(--radius);
+    box-shadow:0 8px 22px rgba(0,0,0,.2);
+    transition:transform .25s cubic-bezier(.2,.8,.2,1),background .25s,box-shadow .25s;
+}
+.card:hover{transform:translateY(-6px);background:rgba(255,255,255,.2);box-shadow:0 16px 34px rgba(0,0,0,.3)}
+.card a{display:block;border-radius:12px}
+.card a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.card img{
+    width:125px;
+    height:175px;
+    object-fit:cover;
+    border-radius:12px;
+    display:block;margin:auto;
+}
+.card:first-child img,.card:nth-child(6) img{width:150px}
+.card p{margin:10px 0 2px;font-weight:600;font-size:.95rem}
+@media (max-width:420px){
+    .cards{gap:14px}
+    .card{width:calc(50% - 7px)}
+    .card img,.card:first-child img,.card:nth-child(6) img{width:100%;height:auto;aspect-ratio:5/7}
+}
+
+/* ---------- LOCATION ---------- */
+.location{
+    display:block;
+    width:max-content;
+    margin:28px auto;
+    padding:13px 28px;
+    background:linear-gradient(135deg,var(--saffron),var(--saffron-deep));
+    color:#fff;
+    text-decoration:none;
+    font-weight:600;
+    letter-spacing:.03em;
+    border-radius:999px;
+    box-shadow:0 8px 20px rgba(232,121,50,.4);
+    transition:transform .2s,box-shadow .2s;
+}
+.location:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(232,121,50,.5)}
+.location:focus-visible{outline:3px solid var(--maroon);outline-offset:3px}
+
+@media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    html{scroll-behavior:auto}
+}
+</style>
+
+</head>
+<body>
+<section class="hero">
+<h2><b><u>Sree Bhadrakali Temple Nedumkunnam</u></b><br><span>ഭദ്രേ ശരണം</span></h2>
+</section>
+<section class="info">
+<div class="info-content">
+<img class="info-logo" src="logo.jpg" alt="Temple logo">
+<div class="info-text">
+<p><b>Opening:</b> 5:30 AM &nbsp; | &nbsp; <b>Closing:</b> 11:00 AM</p>
+<p><b>Evening:</b> 5:30 PM – 8:00 PM</p>
+<p><u><b>Phone number</b></u><br>9496996263</p>
+<ul>
+<li>കോടിയേറ്റ് : മീനമാസത്തിലെ ഭരണി നാളിൽ</li>
+<li>ആറാട്ട് : മീനമാസത്തിലെ പൂരം നാളിൽ</li>
+<li>കാവടി, വലിയഗുരുതി : മേടമാസത്തിലെ പൂരം നാളിൽ</li>
+<li>പ്രതിഷ്ഠാദിനം : മിഥുനം 8</li>
+<li>കളമെഴുത്തും പാട്ടും : വൃശ്ചികം 1 മുതൽ ധനു 11 വരെ</li>
+</ul>
+</div>
+</div>
+</section>
+
+<!-- ================= NEW: VAZHIPADU NOTICE BOARD ================= -->
+<section class="notice-section" id="noticeSection" aria-labelledby="noticeTitle" hidden>
+<div class="board-frame">
+<div class="board">
+<div class="board-head">
+<h3 id="noticeTitle">Notice Board</h3>
+<p>Special Vazhipadu &amp; announcements</p>
+<span class="rule"></span>
+</div>
+<ul class="notices" id="notices"></ul>
+</div>
+</div>
+
+<script>
+/* =====================================================================
+   HOW TO USE THE NOTICE BOARD
+   ---------------------------------------------------------------------
+   • ADD an item   : copy one { ... } block below and edit it.
+   • HIDE an item  : change  show:true  to  show:false   (or delete it).
+   • AUTO-HIDE     : add  until:"2026-12-31"  and it disappears after
+                     that date by itself (optional).
+   • LINK          : set  link  to the same page the Vazhipadu uses,
+                     e.g. "vazhipadulist.html" – the user is taken
+                     straight to it to enter their details.
+   • If every item is hidden, the whole Notice Board disappears.
+   ===================================================================== */
+const noticeItems = [
+    {
+        show:  true,
+        tag:   "Special",
+        title: "11/08/2026",
+        text:  "VINAYAKACHATHURTHI GANAPATHIHOMAM.",
+        price: "100",
+        link:  "specialvazhipadu.html"
+        // until: "2026-12-31"
+    },
+    {
+     //   show:  true,
+     //   tag:   "Ganapathi",
+      // title: "Ganapathi Vazhipadu",
+     //   text:  "Book your offering and enter your details online.",
+      //  price: "",
+     //   link:  "vazhpadugp.html"
+    },
+    {
+        show:  false,   // hidden – set to true to display
+        tag:   "Mahadevan",
+        title: "Mahadevan Vazhipadu",
+        text:  "Book your offering and enter your details online.",
+        price: "",
+        link:  "vazhpadusiv.html"
+    }
+];
+
+(function renderNoticeBoard(){
+    const section = document.getElementById("noticeSection");
+    const list = document.getElementById("notices");
+    const today = new Date(); today.setHours(0,0,0,0);
+
+    const visible = noticeItems.filter(function(n){
+        if (!n || n.show === false) return false;
+        if (n.until) {
+            const end = new Date(n.until + "T23:59:59");
+            if (!isNaN(end) && end < today) return false;
+        }
+        return true;
+    });
+
+    visible.forEach(function(n, idx){
+        const li = document.createElement("li");
+        li.className = "notice";
+        li.style.setProperty("--i", idx);
+
+        const a = document.createElement("a");
+        a.href = n.link || "#";
+
+        if (n.tag) {
+            const tag = document.createElement("span");
+            tag.className = "tag"; tag.textContent = n.tag;
+            a.appendChild(tag);
+        }
+        const h = document.createElement("h4");
+        h.textContent = n.title || "";
+        a.appendChild(h);
+
+        if (n.text) {
+            const p = document.createElement("p");
+            p.className = "desc"; p.textContent = n.text;
+            a.appendChild(p);
+        }
+        if (n.price) {
+            const pr = document.createElement("span");
+            pr.className = "price"; pr.textContent = n.price;
+            a.appendChild(pr);
+        }
+        const cta = document.createElement("span");
+        cta.className = "cta"; cta.textContent = "Book now →";
+        a.appendChild(cta);
+
+        li.appendChild(a);
+        list.appendChild(li);
+    });
+
+    section.hidden = visible.length === 0;
+})();
+</script>
+</section>
+<!-- ================= END NOTICE BOARD ================= -->
+
+<section class="slideshow-section">
+<img id="slideshow" class="slideshow" src="photo1.jpg" alt="Temple image">
+<script>
+const images = [
+    "photo1.jpg",
+    "photo2.jpg",
+    "image1.png",
+    "image2.png",
+    "image3.png",
+    "image4.png"
+];
+
+let i = 0;
+
+setInterval(function () {
+    i++;
+    if (i >= images.length) {
+        i = 0;
+    }
+    document.getElementById("slideshow").src = images[i];
+}, 3000);
+</script>
+</section>
+<section class="cards-section">
+<h3><u>Click an image to see the Vazhipadu list</u></h3>
+<div class="cards">
+<div class="card"><a href="vazhipadulist.html"><img src="logo.jpg" alt="Bhadrakali"></a><p>Bhadrakali</p></div>
+<div class="card"><a href="vazhpadugp.html"><img src="gpt.jpg" alt="Ganapathi"></a><p>Ganapathi</p></div>
+<div class="card"><a href="vazhpadusiv.html"><img src="siv.jpg" alt="Mahadevan"></a><p>Mahadevan</p></div>
+<div class="card"><a href="vazhipadudnw.html"><img src="dnvr.jpg" alt="Dhanwanthari Moorthi"></a><p>Dhanwanthari Moorthi</p></div>
+<div class="card"><a href="vazhipadungr.html"><img src="ngr.jpg" alt="Nagarajavu"></a><p>Nagarajavu</p></div>
+<div class="card"><a href="vazhipadurks.html"><img src="nop.jpg" alt="Rakshas"></a><p>Rakshas</p></div>
+<div class="card"><a href="vazhipaduyks.html"><img src="nop.jpg" alt="Yakshiyamma"></a><p>Yakshiyamma</p></div>
+</div>
+</section>
+
+<a class="location" href="https://ul.waze.com/ul?place=ChIJA_94q0owBjsRymdJcgmrysk&ll=9.50901810%2C76.66485610&navigate=yes&utm_campaign=default&utm_source=waze_website&utm_medium=lm_share_location.html">location</a>
+
+</body>
+</html>
